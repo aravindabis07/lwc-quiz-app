@@ -1,0 +1,153 @@
+:host {
+    color: #102a43;
+    display: block;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    min-height: 100vh;
+}
+
+.app-shell {
+    background: linear-gradient(165deg, #f4f8fb, #dce9f5);
+    min-height: 100vh;
+    padding: 24px;
+}
+
+.header {
+    align-items: flex-end;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px;
+    justify-content: space-between;
+    margin: 0 auto 20px;
+    max-width: 900px;
+}
+
+h1 {
+    font-size: 1.6rem;
+    margin: 0;
+}
+
+.controls {
+    display: flex;
+    flex-direction: column;
+    font-size: 0.9rem;
+    gap: 6px;
+}
+
+select {
+    border: 1px solid #9fb3c8;
+    border-radius: 6px;
+    padding: 8px;
+}
+
+.quiz-card,
+.results {
+    background: #fff;
+    border-radius: 12px;
+    box-shadow: 0 10px 20px rgba(16, 42, 67, 0.08);
+    margin: 0 auto;
+    max-width: 900px;
+    padding: 24px;
+}
+
+.progress {
+    color: #486581;
+    font-weight: 700;
+    margin: 0 0 10px;
+}
+
+.topic {
+    color: #627d98;
+    font-size: 0.95rem;
+    margin: 0 0 14px;
+}
+
+.question {
+    font-size: 1.2rem;
+    line-height: 1.4;
+    margin: 0 0 20px;
+}
+
+.ratings {
+    display: grid;
+    gap: 10px;
+    grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+    margin-bottom: 16px;
+}
+
+button {
+    border: 0;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: 700;
+    padding: 12px 14px;
+}
+
+.rating-button {
+    background: #d9e2ec;
+    color: #102a43;
+}
+
+.rating-button.selected {
+    background: #1f6feb;
+    color: #fff;
+}
+
+.back-button,
+.restart-button {
+    background: #486581;
+    color: #fff;
+}
+
+.sections {
+    display: grid;
+    gap: 12px;
+    margin-top: 16px;
+}
+
+.section-card {
+    background: #f8fbff;
+    border: 1px solid #d9e2ec;
+    border-radius: 10px;
+    padding: 16px;
+}
+
+.section-card h3 {
+    margin: 0 0 8px;
+}
+
+.section-card p {
+    margin: 6px 0;
+}
+
+.status {
+    font-weight: 700;
+}
+
+.status.on-track {
+    color: #18794e;
+}
+
+.status.below {
+    color: #a61b29;
+}
+
+.total {
+    font-size: 1.1rem;
+    font-weight: 700;
+    margin: 0;
+}
+
+@media (max-width: 640px) {
+    .app-shell {
+        padding: 14px;
+    }
+
+    .quiz-card,
+    .results {
+        padding: 16px;
+    }
+
+    h1 {
+        font-size: 1.25rem;
+    }
+}

@@ -1,0 +1,99 @@
+<template>
+    <main class="app-shell">
+        <header class="header">
+            <h1>{title}</h1>
+            <div class="controls">
+                <label for="experience-range">Experience Range</label>
+                <select
+                    id="experience-range"
+                    data-id="experience-range"
+                    onchange={handleExperienceChange}
+                    value={experienceRange}
+                >
+                    <template for:each={experienceOptions} for:item="option">
+                        <option key={option.value} value={option.value}>
+                            {option.label}
+                        </option>
+                    </template>
+                </select>
+            </div>
+        </header>
+
+        <template if:true={loading}>
+            <section class="quiz-card">
+                <p>Loading assessment...</p>
+            </section>
+        </template>
+
+        <template if:true={errorMessage}>
+            <section class="quiz-card">
+                <p>{errorMessage}</p>
+            </section>
+        </template>
+
+        <template if:true={isReady}>
+            <template if:false={isComplete}>
+                <section class="quiz-card">
+                    <p class="progress" data-id="progress">{progressLabel}</p>
+                    <p class="topic">
+                        {currentQuestion.section} | {currentQuestion.subSection}
+                    </p>
+                    <h2 class="question" data-id="question-text">
+                        {currentQuestion.question}
+                    </h2>
+
+                    <div class="ratings">
+                        <template for:each={ratingOptions} for:item="option">
+                            <button
+                                key={option.level}
+                                class={option.className}
+                                data-id="rating-button"
+                                data-level={option.level}
+                                onclick={handleRatingClick}
+                            >
+                                {option.level}
+                            </button>
+                        </template>
+                    </div>
+
+                    <button
+                        class="back-button"
+                        onclick={handleBack}
+                        if:true={currentIndex}
+                    >
+                        Back
+                    </button>
+                </section>
+            </template>
+
+            <template if:true={isComplete}>
+                <section class="results" data-id="results-summary">
+                    <h2>Assessment Complete</h2>
+                    <p class="total" data-id="total-score">
+                        Total Score: {totalScore} / {maxScore}
+                    </p>
+
+                    <div class="sections">
+                        <template for:each={sectionBreakdown} for:item="row">
+                            <article
+                                class="section-card"
+                                data-id="section-card"
+                                key={row.id}
+                            >
+                                <h3>{row.section} | {row.subSection}</h3>
+                                <p>Score: {row.total} / {row.max}</p>
+                                <p>Target ({experienceRange}): {row.target}</p>
+                                <p class={row.statusClass}>{row.statusLabel}</p>
+                                <p>{row.feedbackMessage}</p>
+                            </article>
+                        </template>
+                    </div>
+
+                    <button class="restart-button" onclick={handleRestart}>
+                        Retake Quiz
+                    </button>
+                </section>
+            </template>
+        </template>
+    </main>
+</template>
